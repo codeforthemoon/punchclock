@@ -7,6 +7,7 @@
     android:background="@color/green_900"
     android:padding="24dp">
 
+    <!-- 主标题 -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -19,11 +20,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- 子标题 -->
     <TextView
         android:id="@+id/tvSub"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="每个按钮每天只能打卡一次，00:00 自动刷新"
+        android:text="每天凌晨12：00刷新打卡"
         android:textSize="13sp"
         android:textColor="@color/text_secondary"
         android:layout_marginTop="6dp"
@@ -31,11 +33,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- 第一个打卡按钮 -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn1"
         android:layout_width="260dp"
         android:layout_height="260dp"
-        android:text="高血压药1"
+        android:text="打卡1"
         android:textAllCaps="false"
         android:textSize="20sp"
         android:textColor="@color/text_primary"
@@ -51,11 +54,12 @@
         android:layout_marginTop="18dp"
         android:layout_marginBottom="18dp"/>
 
+    <!-- 第二个打卡按钮 -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn2"
         android:layout_width="260dp"
         android:layout_height="260dp"
-        android:text="高血压药2"
+        android:text="打卡2"
         android:textAllCaps="false"
         android:textSize="20sp"
         android:textColor="@color/text_primary"
@@ -67,5 +71,18 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- 设置按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/settingsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="设置"
+        android:textSize="16sp"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

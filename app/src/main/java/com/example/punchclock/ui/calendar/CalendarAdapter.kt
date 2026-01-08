@@ -10,6 +10,7 @@ import com.example.punchclock.R
 import com.example.punchclock.data.PunchRecord
 import com.example.punchclock.databinding.ItemDayBinding
 import com.example.punchclock.databinding.ItemWeekdayBinding
+import com.example.punchclock.util.AppSettings
 import com.example.punchclock.util.DateTimeUtil
 
 class CalendarAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -61,29 +62,28 @@ class CalendarAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
             val records = recordMap[key].orEmpty()
 
-            // 判断当天是否有打卡记录
-            val hasPunch = records.any { it.buttonName == "高血压1" || it.buttonName == "高血压2" }
+            // ✅ 用固定绑定Key判断是否打卡
+            val hasPunch = records.any {
+                it.buttonName == AppSettings.BTN1_KEY || it.buttonName == AppSettings.BTN2_KEY
+            }
 
-            // 高亮背景
             holder.vb.root.background = ContextCompat.getDrawable(
                 holder.itemView.context,
                 if (hasPunch) R.drawable.bg_calendar_cell_punched else R.drawable.bg_calendar_cell
             )
 
-            // 记录处理
-            val r1 = records.firstOrNull { it.buttonName == "高血压1" }
-            val r2 = records.firstOrNull { it.buttonName == "高血压2" }
+            val r1 = records.firstOrNull { it.buttonName == AppSettings.BTN1_KEY }
+            val r2 = records.firstOrNull { it.buttonName == AppSettings.BTN2_KEY }
 
             val red = ContextCompat.getColor(holder.itemView.context, R.color.red_400)
             val green = ContextCompat.getColor(holder.itemView.context, R.color.emerald_400)
 
             val recordsLayout = holder.vb.recordsLayout
-            recordsLayout.removeAllViews()  // 清空之前的记录
+            recordsLayout.removeAllViews()
 
-            // 处理记录：圆点和时间分开显示在两行
             r1?.let {
                 val recordView = LinearLayout(holder.itemView.context).apply {
-                    orientation = LinearLayout.VERTICAL  // 使用垂直排列
+                    orientation = LinearLayout.VERTICAL
                     val dot = TextView(holder.itemView.context).apply {
                         text = "●"
                         setTextColor(red)
@@ -102,7 +102,7 @@ class CalendarAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
             r2?.let {
                 val recordView = LinearLayout(holder.itemView.context).apply {
-                    orientation = LinearLayout.VERTICAL  // 使用垂直排列
+                    orientation = LinearLayout.VERTICAL
                     val dot = TextView(holder.itemView.context).apply {
                         text = "●"
                         setTextColor(green)
