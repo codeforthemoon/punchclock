@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp"
+    android:background="@drawable/bg_calendar_cell">
+
+
+    <TextView
+    android:id="@+id/tvDay"
+    android:layout_width="wrap_content"
+    android:layout_height="80dp"
+    android:text="1"
+    android:textColor="@color/text_primary"
+    android:textSize="14sp"
+
+    android:layout_marginTop="3dp"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp" />
+
+        <!-- 滚动区域 -->
+    <androidx.core.widget.NestedScrollView
+    android:id="@+id/scrollView"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@+id/tvDay"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    android:fillViewport="true">
+
+    <!-- 打卡记录布局 -->
+    <LinearLayout
+        android:id="@+id/recordsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="6dp"
+        android:paddingStart="3dp"
+        android:paddingEnd="3dp"
+        android:layout_marginTop="15dp"/>
+
+
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 打卡记录文本框 -->
+    <TextView
+        android:id="@+id/tvRecords"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="2"
+        android:ellipsize="none"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDay"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>

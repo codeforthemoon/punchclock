@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="12dp"/>
+
+    <!-- 比普通格子更亮一点的底色 -->
+    <solid android:color="@color/surface_2"/>
+
+    <!-- 绿色高亮描边 -->
+    <stroke
+        android:width="2dp"
+        android:color="@color/emerald_400"/>
+
+    <!-- 轻微内边距让描边更像“卡片” -->
+    <padding
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp"/>
+</shape>
